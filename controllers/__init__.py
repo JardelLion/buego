@@ -1,0 +1,1 @@
+from . import buego_main

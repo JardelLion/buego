@@ -16,9 +16,9 @@ class ResPartnerInherit(models.Model):
     def action_destination(self):
         self.ensure_one()
         return {
-            'name': _('Related Employees'),
+            'name': _('Destination'),
             'type': 'ir.actions.act_window',
             'res_model': 'buego.destination',
-            'view_mode': 'kanban',
+            'view_mode': 'kanban,form',
             'domain': [('id', 'in', self.destination_ids.ids)]
         }

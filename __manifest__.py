@@ -38,12 +38,22 @@
         "views/buego_dashboard_views.xml",
         "views/buego_destination_views.xml",
         "views/buego_location_views.xml",
-        "views/res_partner_views.xml"
+        "views/res_partner_views.xml",
+        "views/buego_app_template.xml"
     ],
+    
     'demo': [],
     'auto_install': False,
     'application': True,
     'assets': {
-        
-    }
+        'buego.assets_public_buego_app': [
+            ('include', 'web._assets_helpers'),
+            'web/static/src/scss/pre_variables.scss',
+            'web/static/lib/bootstrap/scss/_variables.scss',
+            ('include', 'web._assets_bootstrap'),
+            ('include', 'web._assets_core'),
+            'buego/static/src/buego_app/**/*',
+
+        ]     
+    },
 }

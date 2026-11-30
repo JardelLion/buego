@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="buego.buego_app_template">&lt;!DOCTYPE html&gt;
+        <t t-call="web.layout">
+            <t t-set="title">Buego</t>
+            <t t-set="html_data"/>
+            <t t-set="head">
+                <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+                <meta http-equiv="content-type" content="text/html, charset=utf-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
+                <link type="image/x-icon" rel="shortcut icon" t-att-href="'/buego/static/description/icon.png'"/>
+                <link rel="manifest" t-att-href="'/buego/manifest.json'"/>
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <t t-call-assets="buego_app.assets_public_buego_app" t-js="true"/>
+                <t t-call-assets="buego_app.assets_public_buego_app" t-css="true"/>
+            </t>
+            <html>
+                <head>
+                    <script type="text/javascript">
+                        var odoo = {
+                            csrf_token: "<t t-nocache="The csrf token must always be up to date." t-esc="request.csrf_token(None)"/>",
+                            debug: "<t t-out="debug"/>",
+                            __session_info__: <t t-esc="json.dumps(session_info)"/>,
+                        };
+
+                        const swPath = '/sw/buego/sw-service_worker.js';
+                            const swScope = '/buego';
+
+                            if ("serviceWorker" in navigator) {
+                                window.addEventListener('load', () => {
+                                    // Registering the SW at root, but restricting its scope to this portal instance
+                                    navigator.serviceWorker.register(swPath, { 
+                                        scope: swScope })
+                                    .then(reg => console.log('SW Registered for portal:', reg.scope))
+                                    .catch(err => console.error('SW Registration Error:', err));
+                                });
+                            }
+                    </script>
+                    <t t-call-assets="buego.assets_buego_app" />
+                </head>
+                <body/>
+            </html>
+        </t>
+    </template>
+</odoo>
