@@ -31,7 +31,7 @@
     'website': 'https://github.com/JardelLion/buego',
     'license': 'LGPL-3',
     'category': 'Services',
-    'depends': ['contacts', 'base_geolocalize', 'web_view_leaflet_map','web_widget_mapbox'],
+    'depends': ['contacts', 'portal','base_geolocalize', 'web_view_leaflet_map','web_widget_mapbox', 'web', 'mail'],
     "data": [
         "security/ir.model.access.csv",
         "views/menu.xml",
@@ -50,9 +50,17 @@
             ('include', 'web._assets_helpers'),
             'web/static/src/scss/pre_variables.scss',
             'web/static/lib/bootstrap/scss/_variables.scss',
+            'web/static/lib/bootstrap/scss/_maps.scss',
             ('include', 'web._assets_bootstrap'),
+           
             ('include', 'web._assets_core'),
-            'buego/static/src/buego_app/**/*',
+
+           # ('include', 'mail.assets_public'),
+           # ('include', 'portal.assets_chatter'),
+           'buego/static/src/buego_app/root.js',
+           "buego/static/src/buego_app/root_template.xml",
+           "buego/static/src/buego_app/app.js",
+           'buego/static/src/buego_app/components/**/*',
 
         ]     
     },

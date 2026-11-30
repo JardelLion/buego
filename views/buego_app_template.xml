@@ -11,35 +11,30 @@
                 <link type="image/x-icon" rel="shortcut icon" t-att-href="'/buego/static/description/icon.png'"/>
                 <link rel="manifest" t-att-href="'/buego/manifest.json'"/>
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                <t t-call-assets="buego_app.assets_public_buego_app" t-js="true"/>
-                <t t-call-assets="buego_app.assets_public_buego_app" t-css="true"/>
+                <t t-call-assets="buego.assets_public_buego_app" t-js="true"/>
+                <t t-call-assets="buego.assets_public_buego_app" t-css="true"/>
             </t>
-            <html>
-                <head>
-                    <script type="text/javascript">
-                        var odoo = {
-                            csrf_token: "<t t-nocache="The csrf token must always be up to date." t-esc="request.csrf_token(None)"/>",
-                            debug: "<t t-out="debug"/>",
-                            __session_info__: <t t-esc="json.dumps(session_info)"/>,
-                        };
+            <body class='buego_app'></body>
+            <script type="text/javascript">
+                var odoo = {
+                    csrf_token: "<t t-nocache="The csrf token must always be up to date." t-esc="request.csrf_token(None)"/>",
+                    debug: "<t t-out="debug"/>",
+                    __session_info__: <t t-esc="json.dumps(session_info)"/>,
+                };
 
-                        const swPath = '/sw/buego/sw-service_worker.js';
-                            const swScope = '/buego';
+                const swPath = '/sw/buego/sw-service_worker.js';
+                    const swScope = '/buego';
 
-                            if ("serviceWorker" in navigator) {
-                                window.addEventListener('load', () => {
-                                    // Registering the SW at root, but restricting its scope to this portal instance
-                                    navigator.serviceWorker.register(swPath, { 
-                                        scope: swScope })
-                                    .then(reg => console.log('SW Registered for portal:', reg.scope))
-                                    .catch(err => console.error('SW Registration Error:', err));
-                                });
-                            }
-                    </script>
-                    <t t-call-assets="buego.assets_buego_app" />
-                </head>
-                <body/>
-            </html>
+                    if ("serviceWorker" in navigator) {
+                        window.addEventListener('load', () => {
+                            // Registering the SW at root, but restricting its scope to this portal instance
+                            navigator.serviceWorker.register(swPath, { 
+                                scope: swScope })
+                            .then(reg => console.log('SW Registered for portal:', reg.scope))
+                            .catch(err => console.error('SW Registration Error:', err));
+                        });
+                    }
+            </script>
         </t>
     </template>
 </odoo>
