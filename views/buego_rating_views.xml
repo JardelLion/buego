@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View (Odoo 18 uses <list> instead of <tree>) -->
+    <record id="buego_rating_view_list" model="ir.ui.view">
+        <field name="name">buego.rating.view.list</field>
+        <field name="model">buego.rating</field>
+        <field name="arch" type="xml">
+            <list string="Ratings" sample="1"
+                  decoration-muted="state == 'draft'"
+                  decoration-info="state == 'submitted'"
+                  decoration-success="state == 'approved'"
+                  decoration-danger="state == 'rejected'">
+                <field name="name"/>
+                <field name="trip_id"/>
+                <field name="reviewer_id" widget="many2one_avatar"/>
+                <field name="reviewed_partner_id" widget="many2one_avatar"/>
+                <field name="rating" avg="Average Rating"/>
+                <field name="rating_date"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'submitted'"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="buego_rating_view_form" model="ir.ui.view">
+        <field name="name">buego.rating.view.form</field>
+        <field name="model">buego.rating</field>
+        <field name="arch" type="xml">
+            <form string="Rating">
+               
+                <header>
+                    <button name="button_draft" string="Draft" type="object" invisible="state == 'draft' or state == 'rejected'"/>
+                    <button name="button_submitted" string="submitted" type="object" invisible="state == 'approved' or state == 'rejected'"/>
+                    <button name='button_rejected' string="Rejected" type='object' invisible="state == 'approved'"/>
+                    <button name="button_approved" string="approved" type="object" invisible=" state == 'approved'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Great trip experience"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Trip &amp; Participants">
+                            <field name="trip_id"/>
+                            <field name="reviewer_id" widget="many2one_avatar"/>
+                            <field name="reviewed_partner_id" widget="many2one_avatar"/>
+                        </group>
+                        <group string="Score &amp; Details">
+                            <field name="rating"/>
+                            <field name="rating_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Comment" name="comment">
+                            <field name="comment" placeholder="Write review details or feedback here..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View (Odoo 18 card template syntax) -->
+    <record id="buego_rating_view_kanban" model="ir.ui.view">
+        <field name="name">buego.rating.view.kanban</field>
+        <field name="model">buego.rating</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1">
+                <field name="rating"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <field name="name" class="fw-bold fs-6"/>
+                            <span class="badge text-bg-warning">
+                                <i class="fa fa-star me-1" title='rating'/>
+                                <field name="rating"/>
+                            </span>
+                        </div>
+                        <div class="text-muted small mb-2">
+                            <i class="fa fa-map-marker me-1" title='trip'/>
+                            <field name="trip_id"/>
+                        </div>
+                        <p t-if="record.comment.raw_value" class="text-truncate small mb-2">
+                            <field name="comment"/>
+                        </p>
+                        <footer class="pt-1 border-top d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-1 small text-muted">
+                                <field name="reviewer_id" widget="many2one_avatar"/>
+                                <span>→</span>
+                                <field name="reviewed_partner_id" widget="many2one_avatar"/>
+                            </div>
+                            <field name="rating_date" class="small text-muted"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="buego_rating_view_search" model="ir.ui.view">
+        <field name="name">buego.rating.view.search</field>
+        <field name="model">buego.rating</field>
+        <field name="arch" type="xml">
+            <search string="Search Ratings">
+                <field name="name"/>
+                <field name="trip_id"/>
+                <field name="reviewer_id"/>
+                <field name="reviewed_partner_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Submitted" name="submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Rejected" name="rejected" domain="[('state', '=', 'rejected')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Trip" name="group_trip" context="{'group_by': 'trip_id'}"/>
+                    <filter string="Reviewed Partner" name="group_partner" context="{'group_by': 'reviewed_partner_id'}"/>
+                    <filter string="Rating Date" name="group_date" context="{'group_by': 'rating_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_buego_rating" model="ir.actions.act_window">
+        <field name="name">Ratings</field>
+        <field name="res_model">buego.rating</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new rating
+            </p>
+        </field>
+    </record>
+
+<menuitem
+    id="buego_rating_menu"
+    name="Rating"
+    action="action_buego_rating"
+    parent="buego_configuration"
+    sequence="10"/>
+</odoo>

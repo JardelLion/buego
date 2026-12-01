@@ -35,14 +35,15 @@
     "data": [
         "security/ir.model.access.csv",
         "views/menu.xml",
+        "views/buego_app_template.xml",
         "views/buego_dashboard_views.xml",
         "views/buego_destination_views.xml",
         "views/buego_location_views.xml",
+        "views/buego_rating_views.xml",
+        "views/buego_trip_views.xml",
         "views/res_partner_views.xml",
-        "views/buego_app_template.xml"
+        "data/demo_buego_destination.xml"
     ],
-    
-    'demo': [],
     'auto_install': False,
     'application': True,
     'assets': {

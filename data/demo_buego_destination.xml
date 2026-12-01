@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ========================================================= -->
+        <!-- 1. LOCATIONS WITH COORDINATES (LUANDA, ANGOLA)            -->
+        <!-- ========================================================= -->
+        <record id="buego_location_patriota" model="buego.location">
+            <field name="name">Patriota</field>
+            <field name="latitude">-8.9265</field>
+            <field name="longitude">13.2041</field>
+        </record>
+
+        <record id="buego_location_talatona" model="buego.location">
+            <field name="name">Talatona</field>
+            <field name="latitude">-8.9186</field>
+            <field name="longitude">13.1824</field>
+        </record>
+
+        <record id="buego_location_benfica" model="buego.location">
+            <field name="name">Benfica</field>
+            <field name="latitude">-8.9692</field>
+            <field name="longitude">13.1647</field>
+        </record>
+
+        <record id="buego_location_mutamba" model="buego.location">
+            <field name="name">Mutamba</field>
+            <field name="latitude">-8.8147</field>
+            <field name="longitude">13.2302</field>
+        </record>
+
+        <record id="buego_location_samba" model="buego.location">
+            <field name="name">Samba</field>
+            <field name="latitude">-8.8561</field>
+            <field name="longitude">13.2089</field>
+        </record>
+
+        <record id="buego_location_golf_2" model="buego.location">
+            <field name="name">Golf 2</field>
+            <field name="latitude">-8.9023</field>
+            <field name="longitude">13.2498</field>
+        </record>
+
+        <record id="buego_location_vila_de_viana" model="buego.location">
+            <field name="name">Vila de Viana</field>
+            <field name="latitude">-8.9045</field>
+            <field name="longitude">13.3726</field>
+        </record>
+
+        <!-- ========================================================= -->
+        <!-- 2. DEMO DESTINATIONS (30 WELL-ORGANIZED RECORDS)          -->
+        <!-- ========================================================= -->
+
+        <!-- Patriota (01 - 05) -->
+        <record id="buego_destination_demo_01" model="buego.destination">
+            <field name="name">Patriota - Lar do Patriota Central</field>
+            <field name="location_id" ref="buego_location_patriota"/>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="date_localization">2026-11-01</field>
+            <field name="start_datetime">2026-11-01 08:00:00</field>
+            <field name="end_datetime">2026-11-01 10:00:00</field>
+        </record>
+
+        <record id="buego_destination_demo_02" model="buego.destination">
+            <field name="name">Patriota - Condomínio Rosalinda</field>
+            <field name="location_id" ref="buego_location_patriota"/>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="date_localization">2026-11-02</field>
+            <field name="start_datetime">2026-11-02 09:00:00</field>
+            <field name="end_datetime">2026-11-02 11:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_03" model="buego.destination">
+            <field name="name">Patriota - Via Expressa Acesso Sul</field>
+            <field name="location_id" ref="buego_location_patriota"/>
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="date_localization">2026-11-03</field>
+            <field name="start_datetime">2026-11-03 10:00:00</field>
+            <field name="end_datetime">2026-11-03 12:00:00</field>
+        </record>
+
+        <record id="buego_destination_demo_04" model="buego.destination">
+            <field name="name">Patriota - Zona Comercial Kero</field>
+            <field name="location_id" ref="buego_location_patriota"/>
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="date_localization">2026-11-04</field>
+            <field name="start_datetime">2026-11-04 14:00:00</field>
+            <field name="end_datetime">2026-11-04 16:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_05" model="buego.destination">
+            <field name="name">Patriota - Rotunda do Patriota</field>
+            <field name="location_id" ref="buego_location_patriota"/>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="date_localization">2026-11-05</field>
+            <field name="start_datetime">2026-11-05 15:00:00</field>
+            <field name="end_datetime">2026-11-05 17:00:00</field>
+        </record>
+
+        <!-- Talatona (06 - 10) -->
+        <record id="buego_destination_demo_06" model="buego.destination">
+            <field name="name">Talatona - Belas Shopping</field>
+            <field name="location_id" ref="buego_location_talatona"/>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="date_localization">2026-11-06</field>
+            <field name="start_datetime">2026-11-06 08:30:00</field>
+            <field name="end_datetime">2026-11-06 10:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_07" model="buego.destination">
+            <field name="name">Talatona - Centro de Convenções</field>
+            <field name="location_id" ref="buego_location_talatona"/>
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="date_localization">2026-11-07</field>
+            <field name="start_datetime">2026-11-07 09:30:00</field>
+            <field name="end_datetime">2026-11-07 12:00:00</field>
+        </record>
+
+        <record id="buego_destination_demo_08" model="buego.destination">
+            <field name="name">Talatona - Cidade Financeira</field>
+            <field name="location_id" ref="buego_location_talatona"/>
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="date_localization">2026-11-08</field>
+            <field name="start_datetime">2026-11-08 11:00:00</field>
+            <field name="end_datetime">2026-11-08 13:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_09" model="buego.destination">
+            <field name="name">Talatona - Condomínio Dolce Vita</field>
+            <field name="location_id" ref="buego_location_talatona"/>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="date_localization">2026-11-09</field>
+            <field name="start_datetime">2026-11-09 14:00:00</field>
+            <field name="end_datetime">2026-11-09 16:00:00</field>
+        </record>
+
+        <record id="buego_destination_demo_10" model="buego.destination">
+            <field name="name">Talatona - Avenida Pedro de Castro Van-Dúnem Loy</field>
+            <field name="location_id" ref="buego_location_talatona"/>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="date_localization">2026-11-10</field>
+            <field name="start_datetime">2026-11-10 16:00:00</field>
+            <field name="end_datetime">2026-11-10 18:00:00</field>
+        </record>
+
+        <!-- Benfica (11 - 14) -->
+        <record id="buego_destination_demo_11" model="buego.destination">
+            <field name="name">Benfica - Mercado do Artesanato</field>
+            <field name="location_id" ref="buego_location_benfica"/>
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="date_localization">2026-11-11</field>
+            <field name="start_datetime">2026-11-11 08:00:00</field>
+            <field name="end_datetime">2026-11-11 10:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_12" model="buego.destination">
+            <field name="name">Benfica - Estrada Direita do Benfica</field>
+            <field name="location_id" ref="buego_location_benfica"/>
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="date_localization">2026-11-12</field>
+            <field name="start_datetime">2026-11-12 09:00:00</field>
+            <field name="end_datetime">2026-11-12 11:00:00</field>
+        </record>
+
+        <record id="buego_destination_demo_13" model="buego.destination">
+            <field name="name">Benfica - Zona Verde III</field>
+            <field name="location_id" ref="buego_location_benfica"/>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="date_localization">2026-11-13</field>
+            <field name="start_datetime">2026-11-13 13:00:00</field>
+            <field name="end_datetime">2026-11-13 15:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_14" model="buego.destination">
+            <field name="name">Benfica - Terminal do Benfica</field>
+            <field name="location_id" ref="buego_location_benfica"/>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="date_localization">2026-11-14</field>
+            <field name="start_datetime">2026-11-14 15:00:00</field>
+            <field name="end_datetime">2026-11-14 17:30:00</field>
+        </record>
+
+        <!-- Mutamba (15 - 18) -->
+        <record id="buego_destination_demo_15" model="buego.destination">
+            <field name="name">Mutamba - Largo da Mutamba</field>
+            <field name="location_id" ref="buego_location_mutamba"/>
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="date_localization">2026-11-15</field>
+            <field name="start_datetime">2026-11-15 08:00:00</field>
+            <field name="end_datetime">2026-11-15 10:00:00</field>
+        </record>
+
+        <record id="buego_destination_demo_16" model="buego.destination">
+            <field name="name">Mutamba - Avenida 4 de Fevereiro</field>
+            <field name="location_id" ref="buego_location_mutamba"/>
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="date_localization">2026-11-16</field>
+            <field name="start_datetime">2026-11-16 10:00:00</field>
+            <field name="end_datetime">2026-11-16 12:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_17" model="buego.destination">
+            <field name="name">Mutamba - Largo do Kinaxixi</field>
+            <field name="location_id" ref="buego_location_mutamba"/>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="date_localization">2026-11-17</field>
+            <field name="start_datetime">2026-11-17 13:30:00</field>
+            <field name="end_datetime">2026-11-17 15:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_18" model="buego.destination">
+            <field name="name">Mutamba - Baixa de Luanda Centro</field>
+            <field name="location_id" ref="buego_location_mutamba"/>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="date_localization">2026-11-18</field>
+            <field name="start_datetime">2026-11-18 16:00:00</field>
+            <field name="end_datetime">2026-11-18 18:00:00</field>
+        </record>
+
+        <!-- Samba (19 - 22) -->
+        <record id="buego_destination_demo_19" model="buego.destination">
+            <field name="name">Samba - Avenida da Samba</field>
+            <field name="location_id" ref="buego_location_samba"/>
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="date_localization">2026-11-19</field>
+            <field name="start_datetime">2026-11-19 08:30:00</field>
+            <field name="end_datetime">2026-11-19 10:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_20" model="buego.destination">
+            <field name="name">Samba - Corimba Marginal</field>
+            <field name="location_id" ref="buego_location_samba"/>
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="date_localization">2026-11-20</field>
+            <field name="start_datetime">2026-11-20 10:30:00</field>
+            <field name="end_datetime">2026-11-20 12:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_21" model="buego.destination">
+            <field name="name">Samba - Miramar Acesso Sul</field>
+            <field name="location_id" ref="buego_location_samba"/>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="date_localization">2026-11-21</field>
+            <field name="start_datetime">2026-11-21 14:00:00</field>
+            <field name="end_datetime">2026-11-21 16:00:00</field>
+        </record>
+
+        <record id="buego_destination_demo_22" model="buego.destination">
+            <field name="name">Samba - Samba Pequena</field>
+            <field name="location_id" ref="buego_location_samba"/>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="date_localization">2026-11-22</field>
+            <field name="start_datetime">2026-11-22 15:30:00</field>
+            <field name="end_datetime">2026-11-22 17:30:00</field>
+        </record>
+
+        <!-- Golf 2 (23 - 26) -->
+        <record id="buego_destination_demo_23" model="buego.destination">
+            <field name="name">Golf 2 - Avenida Pedro de Castro Van-Dúnem</field>
+            <field name="location_id" ref="buego_location_golf_2"/>
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="date_localization">2026-11-23</field>
+            <field name="start_datetime">2026-11-23 08:00:00</field>
+            <field name="end_datetime">2026-11-23 10:00:00</field>
+        </record>
+
+        <record id="buego_destination_demo_24" model="buego.destination">
+            <field name="name">Golf 2 - Rotunda do Camama</field>
+            <field name="location_id" ref="buego_location_golf_2"/>
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="date_localization">2026-11-24</field>
+            <field name="start_datetime">2026-11-24 09:30:00</field>
+            <field name="end_datetime">2026-11-24 11:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_25" model="buego.destination">
+            <field name="name">Golf 2 - Mercado do Golf 2</field>
+            <field name="location_id" ref="buego_location_golf_2"/>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="date_localization">2026-11-25</field>
+            <field name="start_datetime">2026-11-25 13:00:00</field>
+            <field name="end_datetime">2026-11-25 15:00:00</field>
+        </record>
+
+        <record id="buego_destination_demo_26" model="buego.destination">
+            <field name="name">Golf 2 - Urbanização Nova Vida Norte</field>
+            <field name="location_id" ref="buego_location_golf_2"/>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="date_localization">2026-11-26</field>
+            <field name="start_datetime">2026-11-26 15:00:00</field>
+            <field name="end_datetime">2026-11-26 17:00:00</field>
+        </record>
+
+        <!-- Vila de Viana (27 - 30) -->
+        <record id="buego_destination_demo_27" model="buego.destination">
+            <field name="name">Vila de Viana - Administração Municipal</field>
+            <field name="location_id" ref="buego_location_vila_de_viana"/>
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="date_localization">2026-11-27</field>
+            <field name="start_datetime">2026-11-27 08:00:00</field>
+            <field name="end_datetime">2026-11-27 10:30:00</field>
+        </record>
+
+        <record id="buego_destination_demo_28" model="buego.destination">
+            <field name="name">Vila de Viana - Estação Ferroviária</field>
+            <field name="location_id" ref="buego_location_vila_de_viana"/>
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="date_localization">2026-11-28</field>
+            <field name="start_datetime">2026-11-28 10:00:00</field>
+            <field name="end_datetime">2026-11-28 12:00:00</field>
+        </record>
+
+        <record id="buego_destination_demo_29" model="buego.destination">
+            <field name="name">Vila de Viana - Estrada de Catete Km 18</field>
+            <field name="location_id" ref="buego_location_vila_de_viana"/>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="date_localization">2026-11-29</field>
+            <field name="start_datetime">2026-11-29 14:00:00</field>
+            <field name="end_datetime">2026-11-29 16:00:00</field>
+        </record>
+
+        <record id="buego_destination_demo_30" model="buego.destination">
+            <field name="name">Vila de Viana - Parque Industrial de Viana</field>
+            <field name="location_id" ref="buego_location_vila_de_viana"/>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="date_localization">2026-11-30</field>
+            <field name="start_datetime">2026-11-30 15:30:00</field>
+            <field name="end_datetime">2026-11-30 17:30:00</field>
+        </record>
+
+    </data>
+</odoo>
