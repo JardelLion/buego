@@ -46,17 +46,21 @@
     'auto_install': False,
     'application': True,
     'assets': {
+        'web.assets_backend':[
+              "buego/static/src/xml/web_control_panel.xml",
+              'buego/static/src/js/web_control_panel.js'
+          ],
         'buego.assets_public_buego_app': [
             ('include', 'web._assets_helpers'),
             'web/static/src/scss/pre_variables.scss',
             'web/static/lib/bootstrap/scss/_variables.scss',
             'web/static/lib/bootstrap/scss/_maps.scss',
             ('include', 'web._assets_bootstrap'),
-           
             ('include', 'web._assets_core'),
 
-           # ('include', 'mail.assets_public'),
-           # ('include', 'portal.assets_chatter'),
+           #('include', 'mail.assets_public'),
+           #('include', 'portal.assets_chatter'),
+
            'buego/static/src/buego_app/root.js',
            "buego/static/src/buego_app/root_template.xml",
            "buego/static/src/buego_app/app.js",

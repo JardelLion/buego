@@ -7,14 +7,19 @@ from odoo.tools import file_open
 
 
 class BuegoController(Controller):
-    @route("/buego", auth="public")
+    @route("/buego", auth="public", website=True)
     def standalone_app(self):
-        return request.render(
-            'buego.buego_app_template',
+        response = request.render(
+            "buego.buego_app_template",
             {
-                'session_info': request.env['ir.http'].get_frontend_session_info(),
-            }
+                "session_info": request.env["ir.http"].get_frontend_session_info(),
+            },
         )
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src 'self' data:"
+            " blob:;"
+        )
+        return response
 
     def _json_serializer(self, obj):
         """Serializa objetos que não são nativamente JSON, como datetime"""
