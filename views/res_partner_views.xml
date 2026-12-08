@@ -20,7 +20,10 @@
                         <span class="o_stat_text">Destination</span>
                     </div>
                 </button>
-
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="birth_date"/>
+                <field name="age" readonly="1"/>
             </xpath>
         </field>
     </record>

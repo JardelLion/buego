@@ -62,8 +62,8 @@
            #('include', 'mail.assets_public'),
            #('include', 'portal.assets_chatter'),
 
-           'buego/static/src/buego_app/root.js',
-           "buego/static/src/buego_app/root_template.xml",
+           'buego/static/src/buego_app/buego.js',
+           "buego/static/src/buego_app/buego_template.xml",
            "buego/static/src/buego_app/app.js",
            'buego/static/src/buego_app/components/**/*',
 

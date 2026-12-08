@@ -1,5 +1,5 @@
 import { whenReady } from "@odoo/owl";
 import { mountComponent } from "@web/env";
-import { Root } from "@buego/buego_app/root";
+import { BuegoApp } from "@buego/buego_app/buego";
 
-whenReady(() => mountComponent(Root, document.body));
+whenReady(() => mountComponent(BuegoApp, document.body));
