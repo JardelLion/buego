@@ -1,0 +1,21 @@
+.header {
+    font-family: 'Inter', sans-serif;
+   
+    
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 76px;
+
+    .header-title {
+        margin: 0;
+        font-size: 23pt;
+        font-weight: bold;
+        color: inherit;
+    }
+    button {
+        border: none;
+        background: none;
+        cursor: pointer;
+    }
+}

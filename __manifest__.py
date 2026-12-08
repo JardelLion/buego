@@ -66,6 +66,7 @@
            "buego/static/src/buego_app/buego_template.xml",
            "buego/static/src/buego_app/app.js",
            'buego/static/src/buego_app/components/**/*',
+           'buego/static/src/scss/style.scss'
 
         ]     
     },

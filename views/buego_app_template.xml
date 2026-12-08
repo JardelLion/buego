@@ -14,7 +14,7 @@
                 <t t-call-assets="buego.assets_public_buego_app" t-js="true"/>
                 <t t-call-assets="buego.assets_public_buego_app" t-css="true"/>
             </t>
-            <body class='buego_app'></body>
+            <body class='buego_app'/>
             <script type="text/javascript">
                 var odoo = {
                     csrf_token: "<t t-nocache="The csrf token must always be up to date." t-esc="request.csrf_token(None)"/>",

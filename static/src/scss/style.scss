@@ -1,0 +1,19 @@
+// Color variables for Buego
+$buego-black-color: #242824;
+$buego-gray-hight-color: #686B63;
+$buego-red-color: #CE3D0D;
+$buego-gray-light-color: #CE3D0D;
+$buego-yellow-color: #FFE36B;
+$buego-white-color: #FFFFFF;
+$buego-background-color: #f8f8f3;
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0
+}
+
+.buego_app {
+    background-color:  $buego-background-color;
+
+}

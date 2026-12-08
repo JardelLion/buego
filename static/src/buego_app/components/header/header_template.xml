@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding="UTF-8"?>
+<templates xml:space='preserve'>
+    <t t-name='buego.headerTemplate'>
+        <header class="sm:container header d-flex justify-content-around">
+           <div class='d-flex justify-content-between'>
+                <div class="header-icon">
+                    <t t-if='state.isHeader'>
+                        <img src="/buego/static/description/buego_header.svg" alt="BueGo"/>
+                    </t>
+                </div>
+                <h1 class="header-title d-block">
+                    BueGo
+                </h1>
+           </div>
+            <div class='arrow-right'>
+               <button>
+                    <img src='/buego/static/description/arrow-right.svg'/>
+               </button>
+            </div>  
+        </header>
+    </t>
+</templates>
